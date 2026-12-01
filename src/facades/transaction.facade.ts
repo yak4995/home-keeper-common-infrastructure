@@ -4,6 +4,7 @@ import {
   TransactionInputPort,
   ITransaction,
   ITransactionDto,
+  IBatchUpdateTransactionsDto,
   IIdentificationDto,
   IProjectionDto,
   ListResponse,
@@ -101,12 +102,7 @@ export class TransactionsFacade
   }
 
   public batchUpdateTransactions(
-    payload: {
-      data: Omit<
-        IIdentificationDto & ITransactionDto,
-        'transactionCategoryId'
-      >[];
-    } & Pick<ITransactionDto, 'transactionCategoryId'>,
+    payload: IBatchUpdateTransactionsDto,
     { trace }: SystemOpts,
   ): Promise<ListResponse<ITransaction>> {
     return this.busGateway.callServiceThroughtBus<

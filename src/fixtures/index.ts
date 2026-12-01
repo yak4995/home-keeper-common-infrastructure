@@ -1,6 +1,7 @@
 import {
   Bank,
   HouseholdInvitationStatusEnum,
+  HouseholdRole,
   IAccount,
   IBudget,
   IBudgetItem,
@@ -86,7 +87,7 @@ export const householdInvitationFixture = {
   household: householdFixture,
   user: userFixture,
   status: HouseholdInvitationStatusEnum.PENDING,
-  isOwner: false,
+  role: HouseholdRole.MEMBER,
 };
 
 export const accountFixture = {

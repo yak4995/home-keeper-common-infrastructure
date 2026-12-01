@@ -13,6 +13,10 @@ export class TestHouseholdInputPort implements HouseholdInputPort {
     throw new Error('Method not implemented');
   }
 
+  public updateInvitation(): never {
+    throw new Error('Method not implemented');
+  }
+
   public async deleteInvitation(): Promise<IHouseholdInvitation> {
     return null;
   }

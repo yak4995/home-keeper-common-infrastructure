@@ -4,7 +4,9 @@ import {
   HouseholdInputPort,
   ID,
   IHousehold,
+  IHouseholdDto,
   IHouseholdInvitation,
+  IHouseholdInvitationDto,
   IIdentificationDto,
   IProjectionDto,
   SystemOpts,
@@ -32,7 +34,7 @@ export class HouseholdFacade implements HouseholdInputPort {
   }
 
   public async createInvitation(
-    payload: { userId: ID } & IIdentificationDto,
+    payload: { userId: ID } & IHouseholdInvitationDto,
     { trace, isSystemCall }: SystemOpts,
   ) {
     return this.busGateway.callServiceThroughtBus<
@@ -41,10 +43,18 @@ export class HouseholdFacade implements HouseholdInputPort {
     >('household.createInvitation', { ...payload, trace, isSystemCall }, 1000);
   }
 
+  public async updateInvitation(
+    payload: IHouseholdInvitationDto & IIdentificationDto,
+    { trace }: SystemOpts,
+  ) {
+    return this.busGateway.callServiceThroughtBus<
+      typeof payload & SystemOpts,
+      IHouseholdInvitation
+    >('household.updateInvitation', { ...payload, trace }, 1000);
+  }
+
   public async deleteInvitation(
-    payload: {
-      userId: ID;
-    } & IIdentificationDto,
+    payload: IIdentificationDto,
     { trace }: SystemOpts,
   ) {
     return this.busGateway.callServiceThroughtBus<
@@ -84,7 +94,7 @@ export class HouseholdFacade implements HouseholdInputPort {
   }
 
   public async createHousehold(
-    payload: { memberId: ID; name: string },
+    payload: { memberId: ID } & IHouseholdDto,
     { trace, isSystemCall }: SystemOpts,
   ) {
     return this.busGateway.callServiceThroughtBus<
@@ -94,7 +104,7 @@ export class HouseholdFacade implements HouseholdInputPort {
   }
 
   public async updateHousehold(
-    payload: { name: string } & IIdentificationDto,
+    payload: IHouseholdDto & IIdentificationDto,
     { trace }: SystemOpts,
   ) {
     return this.busGateway.callServiceThroughtBus<
@@ -103,10 +113,7 @@ export class HouseholdFacade implements HouseholdInputPort {
     >('household.updateHousehold', { ...payload, trace }, 1000);
   }
 
-  public async leave(
-    payload: { userId: ID } & IIdentificationDto,
-    { trace }: SystemOpts,
-  ) {
+  public async leave(payload: IIdentificationDto, { trace }: SystemOpts) {
     return this.busGateway.callServiceThroughtBus<
       typeof payload & SystemOpts,
       { result: boolean }
@@ -125,20 +132,14 @@ export class HouseholdFacade implements HouseholdInputPort {
     );
   }
 
-  public async accept(
-    payload: { userId: ID } & IIdentificationDto,
-    { trace }: SystemOpts,
-  ) {
+  public async accept(payload: IIdentificationDto, { trace }: SystemOpts) {
     return this.busGateway.callServiceThroughtBus<
       typeof payload & SystemOpts,
       IHouseholdInvitation
     >('household.accept', { ...payload, trace }, 1000);
   }
 
-  public async reject(
-    payload: { userId: ID } & IIdentificationDto,
-    { trace }: SystemOpts,
-  ) {
+  public async reject(payload: IIdentificationDto, { trace }: SystemOpts) {
     return this.busGateway.callServiceThroughtBus<
       typeof payload & SystemOpts,
       IHouseholdInvitation
