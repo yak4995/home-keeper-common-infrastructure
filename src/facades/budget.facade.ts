@@ -135,7 +135,7 @@ export class BudgetFacade implements BudgetInputPort, BudgetAnalyticInputPort {
     return this.busGateway.callServiceThroughtBus<
       typeof payload & SystemOpts,
       IAnalyticComparisonDto
-    >('budget.ratio', { ...payload, trace }, 1000);
+    >('budget.ratio', { ...payload, trace }, 30_000);
   }
 
   public getChange(
@@ -145,7 +145,7 @@ export class BudgetFacade implements BudgetInputPort, BudgetAnalyticInputPort {
     return this.busGateway.callServiceThroughtBus<
       typeof payload & SystemOpts,
       IAnalyticComparisonDto
-    >('budget.change', { ...payload, trace }, 1000);
+    >('budget.change', { ...payload, trace }, 30_000);
   }
 
   public getByOwnerIds(
