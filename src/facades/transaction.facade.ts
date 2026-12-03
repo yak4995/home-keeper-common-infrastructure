@@ -4,6 +4,7 @@ import {
   TransactionInputPort,
   ITransaction,
   ITransactionDto,
+  IBatchCreateTransactionsDto,
   IBatchUpdateTransactionsDto,
   IIdentificationDto,
   IProjectionDto,
@@ -92,7 +93,7 @@ export class TransactionsFacade
   }
 
   public batchCreateTransactions(
-    payload: { data: ITransactionDto[] },
+    payload: IBatchCreateTransactionsDto,
     { trace }: SystemOpts,
   ): Promise<ListResponse<ITransaction>> {
     return this.busGateway.callServiceThroughtBus<

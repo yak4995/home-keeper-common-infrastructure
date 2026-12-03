@@ -23,6 +23,7 @@ import { UserFacade } from './facades/user.facade';
 import { HouseholdFacade } from './facades/household.facade';
 import { AccountsFacade } from './facades/accounts.facade';
 import { TransactionCategoryFacade } from './facades/transaction-category.facade';
+import { CounterPartyFacade } from './facades/counter-party.facade';
 import { IntegrationFacade } from './facades/integration.facade';
 import { TransactionsFacade } from './facades/transaction.facade';
 import { BudgetFacade } from './facades/budget.facade';
@@ -66,6 +67,10 @@ const exportedProviders = [
   {
     provide: 'TransactionCategoryInputPort',
     useClass: TransactionCategoryFacade,
+  },
+  {
+    provide: 'CounterPartyInputPort',
+    useClass: CounterPartyFacade,
   },
   {
     provide: 'CurrencyConverterService',

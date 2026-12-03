@@ -5,6 +5,7 @@ import {
   IAccount,
   IBudget,
   IBudgetItem,
+  ICounterParty,
   IHousehold,
   IHouseholdInvitation,
   UserRole,
@@ -134,6 +135,16 @@ export const transactionCategoryFixture = {
   isOutcome: true,
   parent: systemTransactionCategoriesFixture[1],
   owner: householdFixture,
+};
+
+export const counterPartyFixture: ICounterParty = {
+  id: 'counter-party-id',
+  createdAt: new Date(0),
+  updatedAt: new Date(0),
+  name: 'Test counterparty',
+  household: householdFixture,
+  descriptionRules: ['test shop'],
+  transactionCategory: transactionCategoryFixture,
 };
 
 export const transactionFixture = {

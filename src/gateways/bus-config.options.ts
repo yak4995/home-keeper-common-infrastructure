@@ -17,6 +17,10 @@ export const busConfigOptions: ClientsModuleAsyncOptions = [
     queueName: 'homekeeper-tx-categories-service',
   },
   {
+    token: 'COUNTER_PARTIES',
+    queueName: 'homekeeper-counter-parties-service',
+  },
+  {
     token: 'BUDGETS',
     queueName: 'homekeeper-budgets-service',
   },

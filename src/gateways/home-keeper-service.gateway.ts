@@ -22,6 +22,8 @@ export class HomeKeeperServiceGateway extends BusGateway {
     private accountsClient: ClientProxy,
     @Inject('TRANSACTION_CATEGORIES')
     private transactionCategoryClient: ClientProxy,
+    @Inject('COUNTER_PARTIES')
+    private counterPartyClient: ClientProxy,
     @Inject('BUDGETS')
     private budgetClient: ClientProxy,
     @Inject('INTEGRATION')

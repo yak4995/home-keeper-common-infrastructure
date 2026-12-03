@@ -13,6 +13,7 @@ export * from './facades/user.facade';
 export * from './facades/household.facade';
 export * from './facades/accounts.facade';
 export * from './facades/transaction-category.facade';
+export * from './facades/counter-party.facade';
 export * from './facades/transaction.facade';
 export * from './facades/budget.facade';
 export * from './facades/integration.facade';
