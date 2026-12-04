@@ -89,6 +89,10 @@ const exportedProviders = [
     useClass: TransactionsFacade,
   },
   {
+    provide: 'TransactionAnalyticInputPort',
+    useExisting: 'TransactionInputPort',
+  },
+  {
     provide: 'BudgetInputPort',
     useClass: BudgetFacade,
   },

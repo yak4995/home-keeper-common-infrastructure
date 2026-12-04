@@ -1,5 +1,6 @@
 import {
   IAnalyticComparisonDto,
+  ITransactionCounterPartyChangeSeriesDto,
   TransactionAnalyticInputPort,
 } from '@yak4995/home-keeper-core';
 
@@ -40,5 +41,19 @@ export class TestTransactionAnalyticInputPort
 
   public async getTransactionsChange(): Promise<IAnalyticComparisonDto> {
     return {};
+  }
+
+  public async getTransactionsSumRatioByCounterParty(): Promise<IAnalyticComparisonDto> {
+    return {};
+  }
+
+  public async getTransactionsCountRatioByCounterParty(): Promise<IAnalyticComparisonDto> {
+    return {};
+  }
+
+  public async getTransactionsChangeByCounterParty(): Promise<
+    ITransactionCounterPartyChangeSeriesDto[]
+  > {
+    return [];
   }
 }

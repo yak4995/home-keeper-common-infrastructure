@@ -15,6 +15,9 @@ import {
   TransactionAnalyticInputPort,
   ITransactionAnalyticDto,
   ITransactionChangeAnalyticDto,
+  ITransactionCounterPartyAnalyticDto,
+  ITransactionCounterPartyChangeAnalyticDto,
+  ITransactionCounterPartyChangeSeriesDto,
   IAnalyticComparisonDto,
   ID,
 } from '@yak4995/home-keeper-core';
@@ -220,6 +223,36 @@ export class TransactionsFacade
       typeof payload & SystemOpts,
       IAnalyticComparisonDto
     >('transactions.change', { ...payload, trace }, 1000);
+  }
+
+  public getTransactionsSumRatioByCounterParty(
+    payload: ITransactionCounterPartyAnalyticDto,
+    { trace }: SystemOpts,
+  ): Promise<IAnalyticComparisonDto> {
+    return this.busGateway.callServiceThroughtBus<
+      typeof payload & SystemOpts,
+      IAnalyticComparisonDto
+    >('transactions.sum-ratio-by-counter-party', { ...payload, trace }, 1000);
+  }
+
+  public getTransactionsCountRatioByCounterParty(
+    payload: ITransactionCounterPartyAnalyticDto,
+    { trace }: SystemOpts,
+  ): Promise<IAnalyticComparisonDto> {
+    return this.busGateway.callServiceThroughtBus<
+      typeof payload & SystemOpts,
+      IAnalyticComparisonDto
+    >('transactions.count-ratio-by-counter-party', { ...payload, trace }, 1000);
+  }
+
+  public getTransactionsChangeByCounterParty(
+    payload: ITransactionCounterPartyChangeAnalyticDto,
+    { trace }: SystemOpts,
+  ): Promise<ITransactionCounterPartyChangeSeriesDto[]> {
+    return this.busGateway.callServiceThroughtBus<
+      typeof payload & SystemOpts,
+      ITransactionCounterPartyChangeSeriesDto[]
+    >('transactions.change-by-counter-party', { ...payload, trace }, 1000);
   }
 
   public async restoreTransactions(
