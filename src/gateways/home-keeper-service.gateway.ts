@@ -30,6 +30,8 @@ export class HomeKeeperServiceGateway extends BusGateway {
     private integrationClient: ClientProxy,
     @Inject('TRANSACTIONS')
     private transactionsClient: ClientProxy,
+    @Inject('REPORTS')
+    private reportsClient: ClientProxy,
   ) {
     super(fallbackProvider);
   }

@@ -27,6 +27,7 @@ import { CounterPartyFacade } from './facades/counter-party.facade';
 import { IntegrationFacade } from './facades/integration.facade';
 import { TransactionsFacade } from './facades/transaction.facade';
 import { BudgetFacade } from './facades/budget.facade';
+import { ReportsFacade } from './facades/reports.facade';
 
 const reexportedModules = [
   CacheModule.registerAsync({
@@ -95,6 +96,10 @@ const exportedProviders = [
   {
     provide: 'BudgetInputPort',
     useClass: BudgetFacade,
+  },
+  {
+    provide: 'ReportInputPort',
+    useClass: ReportsFacade,
   },
 ];
 

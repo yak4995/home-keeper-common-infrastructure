@@ -32,6 +32,10 @@ export const busConfigOptions: ClientsModuleAsyncOptions = [
     token: 'TRANSACTIONS',
     queueName: 'homekeeper-transactions-service',
   },
+  {
+    token: 'REPORTS',
+    queueName: 'homekeeper-reports-service',
+  },
 ].map(({ token: name, queueName: queue }) => ({
   name,
   useFactory: async (config: EnvConfigService): Promise<ClientProvider> => ({

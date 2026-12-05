@@ -16,6 +16,7 @@ export * from './facades/transaction-category.facade';
 export * from './facades/counter-party.facade';
 export * from './facades/transaction.facade';
 export * from './facades/budget.facade';
+export * from './facades/reports.facade';
 export * from './facades/integration.facade';
 
 export * from './dto/login.dto';
