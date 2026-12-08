@@ -5,9 +5,14 @@ import {
   IAccount,
   IBudget,
   IBudgetItem,
+  IBudgetCategory,
   ICounterParty,
   IHousehold,
   IHouseholdInvitation,
+  ITransaction,
+  ITransactionCategory,
+  TransactionDirection,
+  TransactionType,
   UserRole,
 } from '@yak4995/home-keeper-core';
 
@@ -112,7 +117,7 @@ export const systemTransactionCategoriesFixture = [
     createdAt: new Date(0),
     updatedAt: new Date(0),
     name: 'Income',
-    isOutcome: false,
+    type: TransactionType.INCOME,
     parent: null,
     owner: null,
   },
@@ -121,21 +126,30 @@ export const systemTransactionCategoriesFixture = [
     createdAt: new Date(0),
     updatedAt: new Date(0),
     name: 'Expenses',
-    isOutcome: true,
+    type: TransactionType.OUTCOME,
     parent: null,
     owner: null,
   },
-];
+  {
+    id: 'transfers-category-id',
+    createdAt: new Date(0),
+    updatedAt: new Date(0),
+    name: 'Transfers',
+    type: TransactionType.TRANSFER,
+    parent: null,
+    owner: null,
+  },
+] satisfies ITransactionCategory[];
 
 export const transactionCategoryFixture = {
   id: 'transaction-category-id',
   createdAt: new Date(0),
   updatedAt: new Date(0),
   name: 'Test',
-  isOutcome: true,
+  type: TransactionType.OUTCOME,
   parent: systemTransactionCategoriesFixture[1],
   owner: householdFixture,
-};
+} satisfies IBudgetCategory;
 
 export const counterPartyFixture: ICounterParty = {
   id: 'counter-party-id',
@@ -153,11 +167,33 @@ export const transactionFixture = {
   updatedAt: new Date(0),
   date: new Date(0),
   amount: 100,
+  direction: TransactionDirection.DEBIT,
+  transferId: null,
   currency: currencyFixture,
   account: accountFixture,
   transactionCategory: transactionCategoryFixture,
   description: 'test',
-};
+} satisfies ITransaction;
+
+export const transferTransactionsFixture: [ITransaction, ITransaction] = [
+  {
+    ...transactionFixture,
+    id: 'transfer-debit-id',
+    date: new Date('2026-01-01'),
+    transferId: 'transfer-id',
+    direction: TransactionDirection.DEBIT,
+    transactionCategory: systemTransactionCategoriesFixture[2],
+  },
+  {
+    ...transactionFixture,
+    id: 'transfer-credit-id',
+    date: new Date('2026-01-01'),
+    transferId: 'transfer-id',
+    direction: TransactionDirection.CREDIT,
+    account: { ...accountFixture, id: 'transfer-destination-account-id' },
+    transactionCategory: systemTransactionCategoriesFixture[2],
+  },
+];
 
 export const budgetFixture: IBudget = {
   id: 'budget-id',

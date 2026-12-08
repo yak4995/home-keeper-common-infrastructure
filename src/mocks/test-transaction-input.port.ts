@@ -4,7 +4,7 @@ import {
   TransactionInputPort,
 } from '@yak4995/home-keeper-core';
 
-import { transactionFixture } from '../fixtures';
+import { transactionFixture, transferTransactionsFixture } from '../fixtures';
 
 export class TestTransactionInputPort implements TransactionInputPort {
   public async getTransactions(): Promise<ListResponse<ITransaction>> {
@@ -29,6 +29,27 @@ export class TestTransactionInputPort implements TransactionInputPort {
 
   public async deleteTransaction(): Promise<ITransaction> {
     return transactionFixture;
+  }
+
+  public async createTransfer(): Promise<ListResponse<ITransaction>> {
+    return {
+      items: transferTransactionsFixture,
+      count: transferTransactionsFixture.length,
+    };
+  }
+
+  public async updateTransfer(): Promise<ListResponse<ITransaction>> {
+    return {
+      items: transferTransactionsFixture,
+      count: transferTransactionsFixture.length,
+    };
+  }
+
+  public async deleteTransfer(): Promise<ListResponse<ITransaction>> {
+    return {
+      items: transferTransactionsFixture,
+      count: transferTransactionsFixture.length,
+    };
   }
 
   public async batchCreateTransactions(): Promise<ListResponse<ITransaction>> {

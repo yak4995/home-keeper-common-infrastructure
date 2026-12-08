@@ -34,7 +34,7 @@ export class TestTransactionCategoryInputPort
         ...systemTransactionCategoriesFixture,
         transactionCategoryFixture,
       ],
-      count: 3,
+      count: systemTransactionCategoriesFixture.length + 1,
     };
   }
 
@@ -44,7 +44,7 @@ export class TestTransactionCategoryInputPort
         ...systemTransactionCategoriesFixture,
         transactionCategoryFixture,
       ],
-      count: 3,
+      count: systemTransactionCategoriesFixture.length + 1,
     };
   }
 

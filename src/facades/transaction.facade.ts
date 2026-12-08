@@ -4,6 +4,7 @@ import {
   TransactionInputPort,
   ITransaction,
   ITransactionDto,
+  ITransferDto,
   IBatchCreateTransactionsDto,
   IBatchUpdateTransactionsDto,
   IIdentificationDto,
@@ -93,6 +94,36 @@ export class TransactionsFacade
       typeof payload & SystemOpts,
       ITransaction
     >('transactions.delete', { ...payload, trace }, 30_000);
+  }
+
+  public createTransfer(
+    payload: ITransferDto,
+    { trace }: SystemOpts,
+  ): Promise<ListResponse<ITransaction>> {
+    return this.busGateway.callServiceThroughtBus<
+      typeof payload & SystemOpts,
+      ListResponse<ITransaction>
+    >('transactions.create-transfer', { ...payload, trace }, 120_000);
+  }
+
+  public updateTransfer(
+    payload: ITransferDto,
+    { trace }: SystemOpts,
+  ): Promise<ListResponse<ITransaction>> {
+    return this.busGateway.callServiceThroughtBus<
+      typeof payload & SystemOpts,
+      ListResponse<ITransaction>
+    >('transactions.update-transfer', { ...payload, trace }, 30_000);
+  }
+
+  public deleteTransfer(
+    payload: { transferId: ID },
+    { trace }: SystemOpts,
+  ): Promise<ListResponse<ITransaction>> {
+    return this.busGateway.callServiceThroughtBus<
+      typeof payload & SystemOpts,
+      ListResponse<ITransaction>
+    >('transactions.delete-transfer', { ...payload, trace }, 30_000);
   }
 
   public batchCreateTransactions(
