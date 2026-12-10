@@ -5,6 +5,7 @@ import {
   ReportDefinition,
   ReportDefinitionDto,
   ReportInputPort,
+  RestoreReportSubscriptionsDto,
   SystemOpts,
 } from '@yak4995/home-keeper-core';
 
@@ -42,6 +43,16 @@ export class ReportsFacade implements ReportInputPort {
       typeof payload & SystemOpts,
       ReportDefinition[]
     >('reports.getSubscriptions', { ...payload, trace }, 1000);
+  }
+
+  public async restoreSubscriptions(
+    payload: RestoreReportSubscriptionsDto,
+    { trace }: SystemOpts,
+  ): Promise<void> {
+    await this.busGateway.callServiceThroughtBus<
+      typeof payload & SystemOpts,
+      void
+    >('reports.restoreSubscriptions', { ...payload, trace }, 30_000);
   }
 
   public sendReport(
