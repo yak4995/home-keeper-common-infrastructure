@@ -5,6 +5,7 @@ import {
 } from '@nestjs/microservices';
 
 import { EnvConfigService } from '../services/env-config.service';
+import { getRabbitMqConnectionOptions } from '../services/connection-options';
 
 export const busConfigOptions: ClientsModuleAsyncOptions = [
   { token: 'NOTIFICATION', queueName: 'homekeeper-notification-service' },
@@ -41,7 +42,9 @@ export const busConfigOptions: ClientsModuleAsyncOptions = [
   useFactory: async (config: EnvConfigService): Promise<ClientProvider> => ({
     transport: Transport.RMQ,
     options: {
-      urls: ['' + (await config.getConfigValue('busUrl'))],
+      ...getRabbitMqConnectionOptions(
+        String(await config.getConfigValue('busUrl')),
+      ),
       queue,
       prefetchCount: 1,
       isGlobalPrefetchCount: false,

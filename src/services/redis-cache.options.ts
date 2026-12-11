@@ -1,24 +1,14 @@
 import type { CacheModuleOptions } from '@nestjs/cache-manager';
 import { EnvConfigService } from './env-config.service';
+import { getRedisConnectionOptions } from './connection-options';
 
 /** All HomeKeeper services share one namespace for cross-service invalidation. */
 export async function createRedisCacheOptions(
   config: EnvConfigService,
 ): Promise<CacheModuleOptions> {
-  const host = String(await config.getConfigValue('cacheUrl'));
-  const port = Number(await config.getConfigValue('cachePort'));
+  const connection = getRedisConnectionOptions();
   // cache-manager-redis-store used seconds; cache-manager/Keyv use milliseconds.
   const ttlSeconds = Number(await config.getConfigValue('cacheTTL'));
-
-  if (
-    !host ||
-    host === 'null' ||
-    !Number.isInteger(port) ||
-    port < 1 ||
-    port > 65535
-  ) {
-    throw new Error('cacheUrl and a valid cachePort are required');
-  }
 
   if (!Number.isFinite(ttlSeconds) || ttlSeconds < 0) {
     throw new Error('cacheTTL must be a non-negative number of seconds');
@@ -26,11 +16,27 @@ export async function createRedisCacheOptions(
 
   const { createKeyv } = await import('@keyv/redis');
 
-  const store = createKeyv(`redis://${host}:${port}`, {
-    namespace: 'homekeeper',
-    throwOnConnectError: true,
-    throwOnErrors: true,
-  });
+  // Keyv and ioredis use different TLS option shapes for the same connection.
+  const socket = connection.tls
+    ? {
+        host: connection.host,
+        port: connection.port,
+        tls: true as const,
+        ...connection.tls,
+      }
+    : { host: connection.host, port: connection.port };
+  const store = createKeyv(
+    {
+      socket,
+      username: connection.username,
+      password: connection.password,
+    },
+    {
+      namespace: 'homekeeper',
+      throwOnConnectError: true,
+      throwOnErrors: true,
+    },
+  );
 
   return { stores: [store], ttl: ttlSeconds * 1000 };
 }

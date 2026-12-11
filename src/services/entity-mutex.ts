@@ -2,6 +2,7 @@ import { Redis } from 'ioredis';
 import { Mutex } from 'redis-semaphore';
 
 import { entityLockContext } from './entity-lock-context';
+import { getRedisConnectionOptions } from './connection-options';
 
 export {
   getEntityLockTokens,
@@ -16,8 +17,7 @@ let client: Redis | undefined;
 function getRedis(): Redis {
   if (!client) {
     client = new Redis({
-      host: process.env.cacheUrl,
-      port: Number(process.env.cachePort),
+      ...getRedisConnectionOptions(),
       maxRetriesPerRequest: 1,
     });
     // Operations reject their promises on connection failure; handle the accompanying Redis error event.

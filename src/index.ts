@@ -51,3 +51,5 @@ export * from './utils/pagination.utils';
 export * from './utils/persistance.utils';
 
 export * from './services/entity-mutex';
+
+export * from './services/connection-options';
